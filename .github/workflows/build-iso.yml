@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - ".gitignore"
+      - ".github/dependabot.yml"
   workflow_dispatch:
 permissions:
   contents: write
