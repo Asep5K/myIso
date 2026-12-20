@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "asep5k": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797745591,
+        "narHash": "sha256-OB7VEt/v7AqGs1puFHMF2nONvQNv53o4bG7/mmY5GkU=",
+        "owner": "Asep5K",
+        "repo": "nur-packages",
+        "rev": "53553d25a64cab367c4d34ae943682f782ffbe64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Asep5K",
+        "repo": "nur-packages",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797722677,
+        "narHash": "sha256-QqgroM99k5uLlOfrgDGyokk4nOqQReCk9wtxDXmq+3w=",
+        "rev": "f151429ca73dfc086c6272215abe2599278baae2",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1132686.f151429ca73d/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst"
+      }
+    },
+    "root": {
+      "inputs": {
+        "asep5k": "asep5k",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

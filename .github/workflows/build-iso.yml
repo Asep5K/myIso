@@ -1,0 +1,40 @@
+name: build NixOS ISO
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install nix
+        uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build myIso
+        run: |
+          nix build .#nixosConfigurations.myIso.config.system.build.isoImage
+          ls -lh result/iso/
+
+      - name: Generate release tag
+        id: meta
+        run: echo "tag=$(ls result/iso | sed 's/nixos-minimal-//;s/\.iso//')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload ISO to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "NixOS Custom ISO (${{ steps.meta.outputs.tag }})"
+          body: "Automated build of `myIso` for Acer Aspire E1-471 (`x86_64-linux`)."
+          files: result/iso/*.iso
+          make_latest: true
+
+# vi: nowrap
